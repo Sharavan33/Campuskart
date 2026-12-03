@@ -65,81 +65,30 @@
     <section id="minePanel" class="panel" hidden><h2>My listings</h2><div id="myGrid" class="products"></div></section>
   </main>
   <footer>© 2026 CampusKart · Built for students</footer>
-  <script>
-    const KEYS = {users:'campuskart_users_v1', products:'campuskart_products_v1', session:'campuskart_session_v1'};
-    const $ = id => document.getElementById(id);
-    const read = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
-    const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
-    let currentUser = null;
-    function showMessage(id, text, type='error') { const el=$(id); el.textContent=text; el.className='message '+type; }
-    function clearMessage(id) { const el=$(id); el.textContent=''; el.className='message'; }
-    function showAuth(mode='login') {
-      $('authView').style.display='grid'; $('appView').style.display='none';
-      $('loginForm').hidden=mode!=='login'; $('signupForm').hidden=mode!=='signup';
-      clearMessage('loginMessage'); clearMessage('signupMessage');
-    }
-    function showApp() {
-      $('authView').style.display='none'; $('appView').style.display='block';
-      $('userName').textContent=currentUser.name.split(' ')[0]; renderProducts(); switchTab('browse');
-    }
-    async function hashPassword(password) {
-      if (!window.crypto?.subtle) throw new Error('Secure password hashing is unavailable. Open this site using HTTPS or localhost.');
-      const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(password+'|CampusKart-demo-v1'));
-      return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
-    }
-    $('toSignup').addEventListener('click',()=>showAuth('signup'));
-    $('toLogin').addEventListener('click',()=>showAuth('login'));
-    $('signupForm').addEventListener('submit',async e=>{
-      e.preventDefault(); clearMessage('signupMessage');
-      const name=$('signupName').value.trim(), email=$('signupEmail').value.trim().toLowerCase(), password=$('signupPassword').value;
-      if(name.length<2){showMessage('signupMessage','Please enter your full name.');return;}
-      if(password.length<6){showMessage('signupMessage','Password must be at least 6 characters.');return;}
-      try {
-        const users=read(KEYS.users);
-        if(users.some(u=>u.email===email)){showMessage('signupMessage','An account with this email already exists. Please log in.');return;}
-        users.push({id:crypto.randomUUID(),name,email,passwordHash:await hashPassword(password)});
-        write(KEYS.users,users); $('signupForm').reset(); $('loginEmail').value=email;
-        showAuth('login'); showMessage('loginMessage','Account created. You can now log in.','success');
-      } catch(err) { showMessage('signupMessage',err.message||'Could not create account.'); }
-    });
-    $('loginForm').addEventListener('submit',async e=>{
-      e.preventDefault(); clearMessage('loginMessage');
-      const email=$('loginEmail').value.trim().toLowerCase(), password=$('loginPassword').value;
-      try {
-        const user=read(KEYS.users).find(u=>u.email===email);
-        if(!user || user.passwordHash!==await hashPassword(password)){showMessage('loginMessage','Incorrect email or password. Please try again.');return;}
-        currentUser={id:user.id,name:user.name,email:user.email}; sessionStorage.setItem(KEYS.session,JSON.stringify(currentUser)); $('loginForm').reset(); showApp();
-      } catch(err) { showMessage('loginMessage',err.message||'Could not log in.'); }
-    });
-    function switchTab(tab) {
-      ['browse','sell','mine'].forEach(name=>$(name+'Panel').hidden=name!==tab);
-      document.querySelectorAll('[data-tab]').forEach(btn=>{const active=btn.dataset.tab===tab;btn.classList.toggle('active',active);btn.classList.toggle('light',!active);});
-      if(tab==='browse'||tab==='mine')renderProducts();
-    }
-    document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
-    $('logoutBtn').addEventListener('click',()=>{sessionStorage.removeItem(KEYS.session);currentUser=null;showAuth('login');});
-    function safeText(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-    function productCard(p, owned=false) {
-      return '<article class="product"><span class="category">'+safeText(p.category)+'</span><h3>'+safeText(p.name)+'</h3><div class="meta">'+(owned?'Your listing':'Listed by '+safeText(p.sellerName))+'</div><div class="price">₹'+Number(p.price).toLocaleString('en-IN')+'</div>'+(owned?'<div class="actions"><button class="btn danger" type="button" data-delete="'+safeText(p.id)+'">Delete listing</button></div>':'')+'</article>';
-    }
-    function renderProducts() {
-      const all=read(KEYS.products).sort((a,b)=>b.createdAt-a.createdAt), query=$('searchInput').value.trim().toLowerCase();
-      const visible=all.filter(p=>(p.name+' '+p.category).toLowerCase().includes(query));
-      $('productGrid').innerHTML=visible.length?visible.map(p=>productCard(p)).join(''):'<div class="empty">No products found yet. Be the first to list something!</div>';
-      const mine=all.filter(p=>p.ownerId===currentUser.id);
-      $('myGrid').innerHTML=mine.length?mine.map(p=>productCard(p,true)).join(''):'<div class="empty">You have not listed anything yet.</div>';
-      document.querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',()=>{
-        const id=btn.dataset.delete;write(KEYS.products,read(KEYS.products).filter(p=>!(p.id===id&&p.ownerId===currentUser.id)));renderProducts();
-      }));
-    }
-    $('searchInput').addEventListener('input',renderProducts);
-    $('productForm').addEventListener('submit',e=>{
-      e.preventDefault();const name=$('productName').value.trim(),price=Number($('productPrice').value),category=$('productCategory').value;
-      if(!name||!Number.isFinite(price)||price<=0){alert('Enter a valid product name and price.');return;}
-      const products=read(KEYS.products);products.push({id:crypto.randomUUID(),name,price,category,ownerId:currentUser.id,sellerName:currentUser.name,createdAt:Date.now()});
-      write(KEYS.products,products);$('productForm').reset();switchTab('mine');
-    });
-    try { const saved=JSON.parse(sessionStorage.getItem(KEYS.session)||'null'); if(saved&&read(KEYS.users).some(u=>u.id===saved.id)){currentUser=saved;showApp();} else showAuth(); } catch { showAuth(); }
-  </script>
+  <script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase = createClient('https://yrpvelqzcqgyeokaocao.supabase.co','sb_publishable_y2HQyGsmUos6gFZ7kjPrng_wonDS4uH');
+const $ = id => document.getElementById(id);
+let currentUser = null, products = [];
+function msg(id,text,type='error'){const el=$(id);el.textContent=text;el.className='message '+type;}
+function clear(id){const el=$(id);el.textContent='';el.className='message';}
+function showAuth(mode='login'){$('authView').style.display='grid';$('appView').style.display='none';$('loginForm').hidden=mode!=='login';$('signupForm').hidden=mode!=='signup';clear('loginMessage');clear('signupMessage');}
+function showApp(){if(!currentUser)return;$('authView').style.display='none';$('appView').style.display='block';const n=currentUser.user_metadata?.full_name||currentUser.email.split('@')[0];$('userName').textContent=n.split(' ')[0];switchTab('browse');}
+function switchTab(tab){['browse','sell','mine'].forEach(n=>$(n+'Panel').hidden=n!==tab);document.querySelectorAll('[data-tab]').forEach(b=>{const a=b.dataset.tab===tab;b.classList.toggle('active',a);b.classList.toggle('light',!a);});if(tab!=='sell')render();}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function card(p,owned=false){return '<article class="product"><span class="category">'+safe(p.category)+'</span><h3>'+safe(p.name)+'</h3><div class="meta">'+(owned?'Your listing':'Listed by '+safe(p.seller_name))+'</div><div class="price">₹'+Number(p.price).toLocaleString('en-IN')+'</div>'+(owned?'<div class="actions"><button class="btn danger" type="button" data-delete="'+safe(p.id)+'">Delete listing</button></div>':'')+'</article>';}
+async function load(){const {data,error}=await supabase.from('products').select('*').order('created_at',{ascending:false});if(error){$('productGrid').innerHTML='<div class="empty">Could not load products: '+safe(error.message)+'. Check the SQL setup and RLS policies.</div>';return;}products=data||[];render();}
+function render(){if(!currentUser)return;const q=$('searchInput').value.trim().toLowerCase();const shown=products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(q));$('productGrid').innerHTML=shown.length?shown.map(p=>card(p)).join(''):'<div class="empty">No products found yet. Be the first to list something!</div>';const mine=products.filter(p=>p.user_id===currentUser.id);$('myGrid').innerHTML=mine.length?mine.map(p=>card(p,true)).join(''):'<div class="empty">You have not listed anything yet.</div>';document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Delete this listing?'))return;b.disabled=true;const {error}=await supabase.from('products').delete().eq('id',b.dataset.delete);if(error){alert(error.message);b.disabled=false;return;}await load();}));}
+$('toSignup').addEventListener('click',()=>showAuth('signup'));
+$('toLogin').addEventListener('click',()=>showAuth('login'));
+$('signupForm').addEventListener('submit',async e=>{e.preventDefault();clear('signupMessage');const name=$('signupName').value.trim(),email=$('signupEmail').value.trim().toLowerCase(),password=$('signupPassword').value;if(name.length<2){msg('signupMessage','Please enter your full name.');return;}const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name}}});if(error){msg('signupMessage',error.message);return;}$('signupForm').reset();if(data.session){currentUser=data.session.user;showApp();await load();}else{showAuth('login');$('loginEmail').value=email;msg('loginMessage','Account created. Check your email to confirm it, then log in.','success');}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();clear('loginMessage');const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value;const {error}=await supabase.auth.signInWithPassword({email,password});if(error)msg('loginMessage',error.message);else $('loginForm').reset();});
+$('logoutBtn').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error)alert(error.message);});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+$('searchInput').addEventListener('input',render);
+$('productForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('productName').value.trim(),price=Number($('productPrice').value),category=$('productCategory').value;if(!name||!Number.isFinite(price)||price<=0){alert('Enter a valid product name and price.');return;}const seller_name=currentUser.user_metadata?.full_name||currentUser.email.split('@')[0];const {error}=await supabase.from('products').insert({name,price,category,seller_name,user_id:currentUser.id});if(error){alert('Could not publish: '+error.message);return;}$('productForm').reset();await load();switchTab('mine');});
+supabase.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;if(currentUser){showApp();load();}else{products=[];showAuth('login');}});
+const {data:{session}}=await supabase.auth.getSession();currentUser=session?.user||null;if(currentUser){showApp();await load();}else showAuth('login');
+</script>
 </body>
 </html>
