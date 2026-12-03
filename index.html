@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3157d5">
+  <title>CampusKart | Student Marketplace</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #172033;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 8%;
+      background: #fff;
+    }
+
+    .logo {
+      color: #3157d5;
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    nav span {
+      color: #555;
+      font-size: 14px;
+    }
+
+    .container {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 40px;
+      padding: 40px 8%;
+    }
+
+    .hero {
+      max-width: 520px;
+    }
+
+    .hero h1 {
+      margin-bottom: 20px;
+      font-size: 48px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: #3157d5;
+    }
+
+    .hero p {
+      color: #667085;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .login-box {
+      width: 360px;
+      padding: 35px;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 10px 35px #00000012;
+    }
+
+    .login-box h2 {
+      margin-bottom: 10px;
+    }
+
+    .login-box p {
+      margin-bottom: 22px;
+      color: #777;
+    }
+
+    input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #3157d5;
+      box-shadow: 0 0 0 3px #3157d51a;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border: 0;
+      border-radius: 7px;
+      background: #3157d5;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2444b3;
+    }
+
+    .switch {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .switch a,
+    .forgot-password {
+      color: #3157d5;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    #signupForm {
+      display: none;
+    }
+
+    footer {
+      padding: 20px;
+      color: #888;
+      text-align: center;
+    }
+
+    #dashboard {
+      padding: 30px;
+    }
+
+    #dashboard nav {
+      justify-content: flex-start;
+      gap: 12px;
+      margin: 20px 0;
+      padding: 0;
+      background: transparent;
+    }
+
+    #dashboard nav button {
+      width: auto;
+      margin: 0;
+    }
+
+    #dashboard section {
+      margin-top: 24px;
+    }
+
+    .product {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 520px;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .product button {
+      width: auto;
+      margin: 0;
+      padding: 8px 12px;
+    }
+
+    @media (max-width: 750px) {
+      .container {
+        flex-direction: column;
+        padding: 35px 5%;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .login-box {
+        width: 100%;
+        max-width: 360px;
+      }
+
+      #dashboard nav {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <div class="logo">CampusKart.</div>
+    <span>Student Marketplace</span>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Your Campus,<br><span>Your Marketplace.</span></h1>
+      <p>Buy and sell second-hand books, electronics, stationery and more with students from your college.</p>
+    </section>
+
+    <section class="login-box" aria-label="Account access">
+      <div id="loginForm">
+        <h2>Welcome Back!</h2>
+        <p>Login to your CampusKart account</p>
+        <label for="loginEmail" class="visually-hidden">Email Address</label>
+        <input id="loginEmail" type="email" placeholder="Email Address" autocomplete="email">
+        <label for="loginPassword" class="visually-hidden">Password</label>
+        <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+        <div style="text-align: right; margin: 5px 0 12px;">
+          <a class="forgot-password" href="#" onclick="alert('Password reset feature coming soon!'); return false;">Forgot Password?</a>
+        </div>
+        <button type="button" onclick="showDashboard()">Login</button>
+        <div class="switch">New here? <a href="#signup" onclick="showSignup(); return false;">Create Account</a></div>
+      </div>
+
+      <div id="signupForm">
+        <h2>Create Account</h2>
+        <p>Join your campus marketplace</p>
+        <label for="signupName" class="visually-hidden">Full Name</label>
+        <input id="signupName" type="text" placeholder="Full Name" autocomplete="name">
+        <label for="signupEmail" class="visually-hidden">Email Address</label>
+        <input id="signupEmail" type="email" placeholder="Email Address" autocomplete="email">
+        <label for="signupPassword" class="visually-hidden">Create Password</label>
+        <input id="signupPassword" type="password" placeholder="Create Password" autocomplete="new-password">
+        <button type="button" onclick="alert('Account registration is not configured yet.')">Sign Up</button>
+        <div class="switch">Already registered? <a href="#login" onclick="showLogin(); return false;">Login</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 CampusKart | Made for Students</footer>
+
+  <main id="dashboard" style="display: none;">
+    <h1>CampusKart.</h1>
+    <p>Your Campus, Your Marketplace</p>
+    <nav aria-label="Marketplace navigation">
+      <button type="button" onclick="showHome()">Home</button>
+      <button type="button" onclick="showSell()">Sell Product</button>
+      <button type="button" onclick="showListings()">My Listings</button>
+      <button type="button" onclick="showLogin()">Logout</button>
+    </nav>
+
+    <section id="homeSection">
+      <h2>Available Products</h2>
+      <div id="productList">
+        <p class="product">DSA Book - ₹250</p>
+        <p class="product">Calculator - ₹400</p>
+      </div>
+    </section>
+
+    <section id="sellSection" style="display: none;">
+      <h2>Sell Your Product</h2>
+      <label for="productName" class="visually-hidden">Product Name</label>
+      <input id="productName" type="text" placeholder="Product Name">
+      <label for="productPrice" class="visually-hidden">Price</label>
+      <input id="productPrice" type="number" min="0.01" step="0.01" placeholder="Price">
+      <button type="button" onclick="addProduct()">Add Product</button>
+    </section>
+
+    <section id="mySection" style="display: none;">
+      <h2>My Listings</h2>
+      <div id="myProducts"></div>
+    </section>
+  </main>
+
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Replace these with your Supabase project's URL and publishable key.
+    const SUPABASE_URL = 'https://yrpvelqzcqgyeokaocao.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_y2HQyGsmUos6gFZ7kjPrng_wonDS4uH';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    function showSignup() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('signupForm').style.display = 'block';
+    }
+
+    function showLogin() {
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('signupForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+      document.querySelector('.container').style.display = 'flex';
+    }
+
+    function showDashboard() {
+      document.querySelector('.container').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+    }
+
+    function showHome() {
+      document.getElementById('homeSection').style.display = 'block';
+      document.getElementById('sellSection').style.display = 'none';
+      document.getElementById('mySection').style.display = 'none';
+    }
+
+    function showSell() {
+      document.getElementById('homeSection').style.display = 'none';
+      document.getElementById('sellSection').style.display = 'block';
+      document.getElementById('mySection').style.display = 'none';
+    }
+
+    function showListings() {
+      document.getElementById('homeSection').style.display = 'none';
+      document.getElementById('sellSection').style.display = 'none';
+      document.getElementById('mySection').style.display = 'block';
+    }
+
+    async function addProduct() {
+      const name = document.getElementById('productName').value.trim();
+      const price = Number(document.getElementById('productPrice').value);
+
+      if (!name || !Number.isFinite(price) || price <= 0) {
+        alert('Enter valid details');
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from('products')
+        .insert([{ name, price }]);
+
+      if (error) {
+        alert('Database Error: ' + error.message);
+        return;
+      }
+
+      const item = document.createElement('p');
+      item.className = 'product';
+      item.append(document.createTextNode(`${name} - ₹${price}`));
+
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.textContent = 'Delete';
+      deleteButton.addEventListener('click', () => {
+        item.remove();
+        myItem.remove();
+      });
+      item.appendChild(deleteButton);
+
+      const myItem = item.cloneNode(true);
+      myItem.querySelector('button').addEventListener('click', () => {
+        item.remove();
+        myItem.remove();
+      });
+
+      document.getElementById('productList').appendChild(item);
+      document.getElementById('myProducts').appendChild(myItem);
+      document.getElementById('productName').value = '';
+      document.getElementById('productPrice').value = '';
+      alert('Product added successfully!');
+      showHome();
+    }
+  </script>
+</body>
+</html>
