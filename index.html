@@ -1,377 +1,145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#3157d5">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="CampusKart — a student marketplace to buy and sell campus essentials.">
   <title>CampusKart | Student Marketplace</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      background: #f4f6fb;
-      color: #172033;
-    }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 8%;
-      background: #fff;
-    }
-
-    .logo {
-      color: #3157d5;
-      font-size: 27px;
-      font-weight: bold;
-    }
-
-    nav span {
-      color: #555;
-      font-size: 14px;
-    }
-
-    .container {
-      min-height: 85vh;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      gap: 40px;
-      padding: 40px 8%;
-    }
-
-    .hero {
-      max-width: 520px;
-    }
-
-    .hero h1 {
-      margin-bottom: 20px;
-      font-size: 48px;
-      line-height: 1.2;
-    }
-
-    .hero h1 span {
-      color: #3157d5;
-    }
-
-    .hero p {
-      color: #667085;
-      font-size: 17px;
-      line-height: 1.7;
-    }
-
-    .login-box {
-      width: 360px;
-      padding: 35px;
-      border-radius: 15px;
-      background: #fff;
-      box-shadow: 0 10px 35px #00000012;
-    }
-
-    .login-box h2 {
-      margin-bottom: 10px;
-    }
-
-    .login-box p {
-      margin-bottom: 22px;
-      color: #777;
-    }
-
-    input {
-      width: 100%;
-      margin: 10px 0;
-      padding: 13px;
-      border: 1px solid #ddd;
-      border-radius: 7px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #3157d5;
-      box-shadow: 0 0 0 3px #3157d51a;
-    }
-
-    button {
-      width: 100%;
-      margin-top: 12px;
-      padding: 13px;
-      border: 0;
-      border-radius: 7px;
-      background: #3157d5;
-      color: #fff;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #2444b3;
-    }
-
-    .switch {
-      margin-top: 20px;
-      text-align: center;
-      font-size: 14px;
-    }
-
-    .switch a,
-    .forgot-password {
-      color: #3157d5;
-      cursor: pointer;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    #signupForm {
-      display: none;
-    }
-
-    footer {
-      padding: 20px;
-      color: #888;
-      text-align: center;
-    }
-
-    #dashboard {
-      padding: 30px;
-    }
-
-    #dashboard nav {
-      justify-content: flex-start;
-      gap: 12px;
-      margin: 20px 0;
-      padding: 0;
-      background: transparent;
-    }
-
-    #dashboard nav button {
-      width: auto;
-      margin: 0;
-    }
-
-    #dashboard section {
-      margin-top: 24px;
-    }
-
-    .product {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      max-width: 520px;
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 8px;
-      background: #fff;
-    }
-
-    .product button {
-      width: auto;
-      margin: 0;
-      padding: 8px 12px;
-    }
-
-    @media (max-width: 750px) {
-      .container {
-        flex-direction: column;
-        padding: 35px 5%;
-      }
-
-      .hero h1 {
-        font-size: 36px;
-      }
-
-      .login-box {
-        width: 100%;
-        max-width: 360px;
-      }
-
-      #dashboard nav {
-        flex-wrap: wrap;
-      }
-    }
+    :root{--primary:#4f46e5;--primary-dark:#3730a3;--ink:#172033;--muted:#667085;--bg:#f5f6fc;--line:#e7e9f2;--white:#fff;--shadow:0 18px 55px #1c245014}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}
+    .topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,24px);position:sticky;top:0;z-index:5}
+    .brand{font-size:25px;font-weight:850;letter-spacing:-1px;color:var(--primary)}.brand span{color:#111827}.top-note{font-size:13px;color:var(--muted)}
+    .auth-layout{min-height:calc(100vh - 130px);display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;max-width:1160px;margin:auto;padding:60px 28px}
+    .hero h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-3px;margin:0 0 22px}.hero h1 span{color:var(--primary)}.hero p{max-width:510px;color:var(--muted);font-size:18px;line-height:1.75}
+    .hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.pill{background:#eeedff;color:#4338ca;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:650}
+    .auth-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow);max-width:430px;width:100%;justify-self:end}.auth-card h2{margin:0 0 8px;font-size:26px}.sub{margin:0 0 24px;color:var(--muted);font-size:14px}
+    .field{display:block;margin:15px 0}.field span{display:block;font-size:13px;font-weight:650;margin-bottom:7px}.field input,.field select,.search{width:100%;padding:13px 14px;border:1px solid #dfe2ec;border-radius:10px;background:#fff;outline:none;color:var(--ink)}input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #4f46e51a}
+    .btn{border:0;border-radius:10px;background:var(--primary);color:#fff;padding:13px 18px;font-weight:700;transition:.18s}.btn:hover{background:var(--primary-dark);transform:translateY(-1px)}.btn.full{width:100%;margin-top:8px}.btn.light{background:#eeedff;color:#4338ca}.btn.light:hover{background:#e0e7ff}.btn.danger{background:#fff0f0;color:#c62828;padding:9px 12px}.btn.danger:hover{background:#ffe1e1}
+    .switch{text-align:center;color:var(--muted);font-size:14px;margin:20px 0 0}.link{border:0;background:none;color:var(--primary);font-weight:750;padding:0}
+    .message{display:none;margin:12px 0;padding:11px 13px;border-radius:9px;font-size:13px}.message.error{display:block;background:#fff0f0;color:#b42318}.message.success{display:block;background:#ecfdf3;color:#067647}
+    footer{text-align:center;padding:22px;color:#98a2b3;font-size:13px}
+    .app{display:none;max-width:1180px;margin:auto;padding:34px 26px 70px}.welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.welcome h1{margin:0 0 6px;font-size:30px;letter-spacing:-1px}.welcome p{margin:0;color:var(--muted)}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}.toolbar .btn{width:auto}.toolbar .btn.active{background:var(--primary-dark)}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 28px #1c245008}.panel h2{margin:0 0 18px;font-size:21px}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .product{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;min-height:180px}.product .category{font-size:11px;color:#5146d8;background:#eeedff;border-radius:999px;padding:5px 9px;align-self:flex-start;font-weight:750}.product h3{font-size:17px;margin:14px 0 5px}.product .price{font-weight:850;font-size:20px;color:var(--primary);margin-top:auto;padding:10px 0}.product .meta{color:var(--muted);font-size:12px}.product .actions{display:flex;justify-content:flex-end;align-items:center;margin-top:8px}
+    .empty{padding:38px 12px;text-align:center;color:var(--muted);border:1px dashed #d7dbea;border-radius:12px;grid-column:1/-1}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.form-grid .wide{grid-column:1/-1}.small-note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:14px}
+    @media(max-width:850px){.auth-layout{grid-template-columns:1fr;gap:28px;padding-top:42px}.auth-card{justify-self:center}.hero{text-align:center}.hero p{margin:auto}.hero-pills{justify-content:center}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.topbar{height:65px}.top-note{display:none}.auth-layout{padding:34px 18px}.auth-card{padding:25px 20px}.products{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.app{padding:26px 16px}.panel{padding:19px}.welcome h1{font-size:26px}}
   </style>
 </head>
 <body>
-  <nav aria-label="Main navigation">
-    <div class="logo">CampusKart.</div>
-    <span>Student Marketplace</span>
-  </nav>
-
-  <main class="container">
-    <section class="hero">
-      <h1>Your Campus,<br><span>Your Marketplace.</span></h1>
-      <p>Buy and sell second-hand books, electronics, stationery and more with students from your college.</p>
-    </section>
-
-    <section class="login-box" aria-label="Account access">
-      <div id="loginForm">
-        <h2>Welcome Back!</h2>
-        <p>Login to your CampusKart account</p>
-        <label for="loginEmail" class="visually-hidden">Email Address</label>
-        <input id="loginEmail" type="email" placeholder="Email Address" autocomplete="email">
-        <label for="loginPassword" class="visually-hidden">Password</label>
-        <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-        <div style="text-align: right; margin: 5px 0 12px;">
-          <a class="forgot-password" href="#" onclick="alert('Password reset feature coming soon!'); return false;">Forgot Password?</a>
-        </div>
-        <button type="button" onclick="showDashboard()">Login</button>
-        <div class="switch">New here? <a href="#signup" onclick="showSignup(); return false;">Create Account</a></div>
-      </div>
-
-      <div id="signupForm">
-        <h2>Create Account</h2>
-        <p>Join your campus marketplace</p>
-        <label for="signupName" class="visually-hidden">Full Name</label>
-        <input id="signupName" type="text" placeholder="Full Name" autocomplete="name">
-        <label for="signupEmail" class="visually-hidden">Email Address</label>
-        <input id="signupEmail" type="email" placeholder="Email Address" autocomplete="email">
-        <label for="signupPassword" class="visually-hidden">Create Password</label>
-        <input id="signupPassword" type="password" placeholder="Create Password" autocomplete="new-password">
-        <button type="button" onclick="alert('Account registration is not configured yet.')">Sign Up</button>
-        <div class="switch">Already registered? <a href="#login" onclick="showLogin(); return false;">Login</a></div>
-      </div>
+  <header class="topbar"><div class="brand">Campus<span>Kart.</span></div><div class="top-note">A marketplace made for students</div></header>
+  <main id="authView" class="auth-layout">
+    <section class="hero"><h1>Your Campus.<br><span>Your Marketplace.</span></h1><p>Give your books, gadgets and everyday campus essentials a second life. Discover great deals and connect with fellow students.</p><div class="hero-pills"><span class="pill">📚 Books & notes</span><span class="pill">💻 Electronics</span><span class="pill">🎒 Campus essentials</span></div></section>
+    <section class="auth-card" aria-label="Account access">
+      <form id="loginForm">
+        <h2>Welcome back</h2><p class="sub">Sign in to explore your campus marketplace.</p>
+        <label class="field"><span>Email address</span><input id="loginEmail" type="email" autocomplete="email" placeholder="you@college.edu" required></label>
+        <label class="field"><span>Password</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="6" required></label>
+        <div id="loginMessage" class="message" role="alert"></div><button class="btn full" type="submit">Login</button>
+        <p class="switch">New to CampusKart? <button class="link" type="button" id="toSignup">Create an account</button></p>
+      </form>
+      <form id="signupForm" hidden>
+        <h2>Create account</h2><p class="sub">Join your campus community in seconds.</p>
+        <label class="field"><span>Full name</span><input id="signupName" type="text" autocomplete="name" placeholder="Your name" required maxlength="60"></label>
+        <label class="field"><span>Email address</span><input id="signupEmail" type="email" autocomplete="email" placeholder="you@college.edu" required></label>
+        <label class="field"><span>Password</span><input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required></label>
+        <div id="signupMessage" class="message" role="alert"></div><button class="btn full" type="submit">Create account</button>
+        <p class="switch">Already have an account? <button class="link" type="button" id="toLogin">Login</button></p>
+      </form>
+      <p class="small-note">Demo version: accounts and listings are stored only in this browser. Do not use a real or reused password. A production launch needs secure server-side authentication and a database.</p>
     </section>
   </main>
-
-  <footer>© 2026 CampusKart | Made for Students</footer>
-
-  <main id="dashboard" style="display: none;">
-    <h1>CampusKart.</h1>
-    <p>Your Campus, Your Marketplace</p>
-    <nav aria-label="Marketplace navigation">
-      <button type="button" onclick="showHome()">Home</button>
-      <button type="button" onclick="showSell()">Sell Product</button>
-      <button type="button" onclick="showListings()">My Listings</button>
-      <button type="button" onclick="showLogin()">Logout</button>
-    </nav>
-
-    <section id="homeSection">
-      <h2>Available Products</h2>
-      <div id="productList">
-        <p class="product">DSA Book - ₹250</p>
-        <p class="product">Calculator - ₹400</p>
-      </div>
-    </section>
-
-    <section id="sellSection" style="display: none;">
-      <h2>Sell Your Product</h2>
-      <label for="productName" class="visually-hidden">Product Name</label>
-      <input id="productName" type="text" placeholder="Product Name">
-      <label for="productPrice" class="visually-hidden">Price</label>
-      <input id="productPrice" type="number" min="0.01" step="0.01" placeholder="Price">
-      <button type="button" onclick="addProduct()">Add Product</button>
-    </section>
-
-    <section id="mySection" style="display: none;">
-      <h2>My Listings</h2>
-      <div id="myProducts"></div>
-    </section>
+  <main id="appView" class="app">
+    <div class="welcome"><div><h1>Hey, <span id="userName">student</span> 👋</h1><p>Find something useful or list an item for another student.</p></div><button id="logoutBtn" class="btn light" type="button">Log out</button></div>
+    <nav class="toolbar" aria-label="Marketplace sections"><button class="btn active" data-tab="browse" type="button">Browse products</button><button class="btn light" data-tab="sell" type="button">＋ Sell an item</button><button class="btn light" data-tab="mine" type="button">My listings</button></nav>
+    <section id="browsePanel" class="panel"><h2>Available on campus</h2><input id="searchInput" class="search" type="search" placeholder="Search books, electronics, stationery…"><div id="productGrid" class="products" style="margin-top:18px"></div></section>
+    <section id="sellPanel" class="panel" hidden><h2>List a product</h2><form id="productForm" class="form-grid">
+      <label class="field wide"><span>Product name</span><input id="productName" required maxlength="70" placeholder="e.g. Engineering Mathematics Book"></label>
+      <label class="field"><span>Price (₹)</span><input id="productPrice" type="number" min="1" max="1000000" step="1" required placeholder="250"></label>
+      <label class="field"><span>Category</span><select id="productCategory"><option>Books</option><option>Electronics</option><option>Stationery</option><option>Hostel essentials</option><option>Other</option></select></label>
+      <div class="wide"><button class="btn" type="submit">Publish listing</button></div>
+    </form></section>
+    <section id="minePanel" class="panel" hidden><h2>My listings</h2><div id="myGrid" class="products"></div></section>
   </main>
-
-  <style>
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      clip-path: inset(50%);
-    }
-  </style>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <footer>© 2026 CampusKart · Built for students</footer>
   <script>
-    // Replace these with your Supabase project's URL and publishable key.
-    const SUPABASE_URL = 'https://yrpvelqzcqgyeokaocao.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_y2HQyGsmUos6gFZ7kjPrng_wonDS4uH';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    function showSignup() {
-      document.getElementById('loginForm').style.display = 'none';
-      document.getElementById('signupForm').style.display = 'block';
+    const KEYS = {users:'campuskart_users_v1', products:'campuskart_products_v1', session:'campuskart_session_v1'};
+    const $ = id => document.getElementById(id);
+    const read = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
+    const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+    let currentUser = null;
+    function showMessage(id, text, type='error') { const el=$(id); el.textContent=text; el.className='message '+type; }
+    function clearMessage(id) { const el=$(id); el.textContent=''; el.className='message'; }
+    function showAuth(mode='login') {
+      $('authView').style.display='grid'; $('appView').style.display='none';
+      $('loginForm').hidden=mode!=='login'; $('signupForm').hidden=mode!=='signup';
+      clearMessage('loginMessage'); clearMessage('signupMessage');
     }
-
-    function showLogin() {
-      document.getElementById('dashboard').style.display = 'none';
-      document.getElementById('signupForm').style.display = 'none';
-      document.getElementById('loginForm').style.display = 'block';
-      document.querySelector('.container').style.display = 'flex';
+    function showApp() {
+      $('authView').style.display='none'; $('appView').style.display='block';
+      $('userName').textContent=currentUser.name.split(' ')[0]; renderProducts(); switchTab('browse');
     }
-
-    function showDashboard() {
-      document.querySelector('.container').style.display = 'none';
-      document.getElementById('dashboard').style.display = 'block';
+    async function hashPassword(password) {
+      if (!window.crypto?.subtle) throw new Error('Secure password hashing is unavailable. Open this site using HTTPS or localhost.');
+      const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(password+'|CampusKart-demo-v1'));
+      return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
     }
-
-    function showHome() {
-      document.getElementById('homeSection').style.display = 'block';
-      document.getElementById('sellSection').style.display = 'none';
-      document.getElementById('mySection').style.display = 'none';
+    $('toSignup').addEventListener('click',()=>showAuth('signup'));
+    $('toLogin').addEventListener('click',()=>showAuth('login'));
+    $('signupForm').addEventListener('submit',async e=>{
+      e.preventDefault(); clearMessage('signupMessage');
+      const name=$('signupName').value.trim(), email=$('signupEmail').value.trim().toLowerCase(), password=$('signupPassword').value;
+      if(name.length<2){showMessage('signupMessage','Please enter your full name.');return;}
+      if(password.length<6){showMessage('signupMessage','Password must be at least 6 characters.');return;}
+      try {
+        const users=read(KEYS.users);
+        if(users.some(u=>u.email===email)){showMessage('signupMessage','An account with this email already exists. Please log in.');return;}
+        users.push({id:crypto.randomUUID(),name,email,passwordHash:await hashPassword(password)});
+        write(KEYS.users,users); $('signupForm').reset(); $('loginEmail').value=email;
+        showAuth('login'); showMessage('loginMessage','Account created. You can now log in.','success');
+      } catch(err) { showMessage('signupMessage',err.message||'Could not create account.'); }
+    });
+    $('loginForm').addEventListener('submit',async e=>{
+      e.preventDefault(); clearMessage('loginMessage');
+      const email=$('loginEmail').value.trim().toLowerCase(), password=$('loginPassword').value;
+      try {
+        const user=read(KEYS.users).find(u=>u.email===email);
+        if(!user || user.passwordHash!==await hashPassword(password)){showMessage('loginMessage','Incorrect email or password. Please try again.');return;}
+        currentUser={id:user.id,name:user.name,email:user.email}; sessionStorage.setItem(KEYS.session,JSON.stringify(currentUser)); $('loginForm').reset(); showApp();
+      } catch(err) { showMessage('loginMessage',err.message||'Could not log in.'); }
+    });
+    function switchTab(tab) {
+      ['browse','sell','mine'].forEach(name=>$(name+'Panel').hidden=name!==tab);
+      document.querySelectorAll('[data-tab]').forEach(btn=>{const active=btn.dataset.tab===tab;btn.classList.toggle('active',active);btn.classList.toggle('light',!active);});
+      if(tab==='browse'||tab==='mine')renderProducts();
     }
-
-    function showSell() {
-      document.getElementById('homeSection').style.display = 'none';
-      document.getElementById('sellSection').style.display = 'block';
-      document.getElementById('mySection').style.display = 'none';
+    document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
+    $('logoutBtn').addEventListener('click',()=>{sessionStorage.removeItem(KEYS.session);currentUser=null;showAuth('login');});
+    function safeText(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+    function productCard(p, owned=false) {
+      return '<article class="product"><span class="category">'+safeText(p.category)+'</span><h3>'+safeText(p.name)+'</h3><div class="meta">'+(owned?'Your listing':'Listed by '+safeText(p.sellerName))+'</div><div class="price">₹'+Number(p.price).toLocaleString('en-IN')+'</div>'+(owned?'<div class="actions"><button class="btn danger" type="button" data-delete="'+safeText(p.id)+'">Delete listing</button></div>':'')+'</article>';
     }
-
-    function showListings() {
-      document.getElementById('homeSection').style.display = 'none';
-      document.getElementById('sellSection').style.display = 'none';
-      document.getElementById('mySection').style.display = 'block';
+    function renderProducts() {
+      const all=read(KEYS.products).sort((a,b)=>b.createdAt-a.createdAt), query=$('searchInput').value.trim().toLowerCase();
+      const visible=all.filter(p=>(p.name+' '+p.category).toLowerCase().includes(query));
+      $('productGrid').innerHTML=visible.length?visible.map(p=>productCard(p)).join(''):'<div class="empty">No products found yet. Be the first to list something!</div>';
+      const mine=all.filter(p=>p.ownerId===currentUser.id);
+      $('myGrid').innerHTML=mine.length?mine.map(p=>productCard(p,true)).join(''):'<div class="empty">You have not listed anything yet.</div>';
+      document.querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',()=>{
+        const id=btn.dataset.delete;write(KEYS.products,read(KEYS.products).filter(p=>!(p.id===id&&p.ownerId===currentUser.id)));renderProducts();
+      }));
     }
-
-    async function addProduct() {
-      const name = document.getElementById('productName').value.trim();
-      const price = Number(document.getElementById('productPrice').value);
-
-      if (!name || !Number.isFinite(price) || price <= 0) {
-        alert('Enter valid details');
-        return;
-      }
-
-      const { error } = await supabaseClient
-        .from('products')
-        .insert([{ name, price }]);
-
-      if (error) {
-        alert('Database Error: ' + error.message);
-        return;
-      }
-
-      const item = document.createElement('p');
-      item.className = 'product';
-      item.append(document.createTextNode(`${name} - ₹${price}`));
-
-      const deleteButton = document.createElement('button');
-      deleteButton.type = 'button';
-      deleteButton.textContent = 'Delete';
-      deleteButton.addEventListener('click', () => {
-        item.remove();
-        myItem.remove();
-      });
-      item.appendChild(deleteButton);
-
-      const myItem = item.cloneNode(true);
-      myItem.querySelector('button').addEventListener('click', () => {
-        item.remove();
-        myItem.remove();
-      });
-
-      document.getElementById('productList').appendChild(item);
-      document.getElementById('myProducts').appendChild(myItem);
-      document.getElementById('productName').value = '';
-      document.getElementById('productPrice').value = '';
-      alert('Product added successfully!');
-      showHome();
-    }
+    $('searchInput').addEventListener('input',renderProducts);
+    $('productForm').addEventListener('submit',e=>{
+      e.preventDefault();const name=$('productName').value.trim(),price=Number($('productPrice').value),category=$('productCategory').value;
+      if(!name||!Number.isFinite(price)||price<=0){alert('Enter a valid product name and price.');return;}
+      const products=read(KEYS.products);products.push({id:crypto.randomUUID(),name,price,category,ownerId:currentUser.id,sellerName:currentUser.name,createdAt:Date.now()});
+      write(KEYS.products,products);$('productForm').reset();switchTab('mine');
+    });
+    try { const saved=JSON.parse(sessionStorage.getItem(KEYS.session)||'null'); if(saved&&read(KEYS.users).some(u=>u.id===saved.id)){currentUser=saved;showApp();} else showAuth(); } catch { showAuth(); }
   </script>
 </body>
 </html>
